@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protml"
+version = "0.1.0"
+description = "Protein ML lab: SE(3) geometry for protein structure and design, built from first principles with numerically verified equivariance, invariance and frame-aligned losses."
+readme = "README.md"
+requires-python = ">=3.10"
+# The library itself (egnn, frames, ipa, fape, compute) needs only PyTorch.
+dependencies = [
+    "torch>=2.4",
+]
+
+[project.optional-dependencies]
+# Real-model runs of the examples/plm drivers (their --selftest paths need
+# neither). Install with: pip install -e ".[plm]"
+plm = ["fair-esm", "biotite", "numpy"]
+dev = ["pytest", "ruff", "black", "mypy"]
+
+[project.urls]
+Repository = "https://github.com/pleiadian53/protein-ml-lab"
+
+# src layout: everything under src/protml/ is the package, including a future
+# src/protml/applications/<name>/. examples/, notebooks/ and docs/ are not
+# installed; example scripts import the installed package.
+[tool.setuptools.packages.find]
+where = ["src"]

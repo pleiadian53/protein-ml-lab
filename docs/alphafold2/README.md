@@ -285,8 +285,8 @@ The centerpiece set — the load-bearing identities of Phase 2:
 Run them:
 
 ```bash
-PYTHONPATH=src python examples/alphafold2/ipa_invariance_check.py
-PYTHONPATH=src python examples/alphafold2/fape_check.py
+python examples/alphafold2/ipa_invariance_check.py
+python examples/alphafold2/fape_check.py
 ```
 
 ## 10. Reading

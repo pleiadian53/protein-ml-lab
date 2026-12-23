@@ -62,9 +62,20 @@ on a remote pod (A40+ via SkyPilot / RunPod) and is not provisioned by this
 repo today.
 
 ```bash
-mamba env create -f environment.yml
+mamba env create -f environment.yml   # also installs this repo as the `protml` package
 mamba activate protml
 ```
+
+The repository is an installable package ([`pyproject.toml`](pyproject.toml),
+`src/` layout). In any other environment that already has PyTorch, install it
+once in editable mode from the repository root:
+
+```bash
+python -m pip install -e .            # add ".[plm]" for fair-esm + biotite
+```
+
+After that `import protml` works from any directory, and edits under
+`src/protml/` take effect without reinstalling.
 
 The bio toolchain (MMseqs2, HHsuite, JackHMMER) needed for MSA construction is
 deferred until Phase 2 actually needs it — install on demand:
@@ -80,13 +91,13 @@ load-bearing equivariance / invariance properties to float64 precision.
 
 ```bash
 # Phase 3 — EGNN E(3)-equivariance check
-PYTHONPATH=src python examples/equivariance/equivariance_check.py
+python examples/equivariance/equivariance_check.py
 
 # Phase 2 — IPA single-rep invariance under global SE(3)
-PYTHONPATH=src python examples/alphafold2/ipa_invariance_check.py
+python examples/alphafold2/ipa_invariance_check.py
 
 # Phase 2 — FAPE properties (rigid-invariant, chirality-sensitive)
-PYTHONPATH=src python examples/alphafold2/fape_check.py
+python examples/alphafold2/fape_check.py
 ```
 
 Reference results on this hardware: EGNN equivariance to ~1e-16, IPA invariance
@@ -117,5 +128,5 @@ Models are sized into three tiers per where they can run:
 Check your local feasibility:
 
 ```bash
-PYTHONPATH=src python examples/ops/compute_check.py
+python examples/ops/compute_check.py
 ```

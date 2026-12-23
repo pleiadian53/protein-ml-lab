@@ -19,6 +19,10 @@ name: protml
 #   mamba env create -f environment.yml
 #   mamba activate protml
 #
+# The pip section installs this repository itself in editable mode (`-e .`,
+# from pyproject.toml), so `import protml` works without PYTHONPATH. In an
+# existing environment, do the same by hand: `python -m pip install -e .`
+#
 # Inside the env, `uv pip install <pkg>` works for fast pure-Python installs
 # without leaving the mamba env.
 # -----------------------------------------------------------------------------
@@ -61,5 +65,6 @@ dependencies:
 
   # Pure-Python packages that are pip-only or fresher on PyPI
   - pip:
+      - -e .      # this repo, as the `protml` package
       - fair-esm  # Phase 1 ESM-2 weights + tokenizer
       - biotite   # PDB / mmCIF parsing for the contact-map driver

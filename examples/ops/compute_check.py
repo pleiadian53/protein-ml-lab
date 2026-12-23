@@ -3,7 +3,7 @@ compute_check.py — print the local hardware and per-tier feasibility for the
 small/medium/large protein-ML model tiers.
 
 Run it:
-    PYTHONPATH=src python examples/ops/compute_check.py
+    python examples/ops/compute_check.py
 
 Thin CLI driver around `protml.compute.check_compute` — the dependency arrow
 points examples/ → src/, never the other way.

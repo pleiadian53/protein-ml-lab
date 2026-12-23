@@ -4,7 +4,7 @@ it is invariant to a global rigid motion of the prediction (superposition-free),
 and it is sensitive to genuine structural error (and to reflections).
 
 Run it:
-    PYTHONPATH=src python examples/alphafold2/fape_check.py
+    python examples/alphafold2/fape_check.py
 
 The punchline is the contrast with a naive (un-superposed) RMSD: move the whole
 predicted structure by a random rotation+translation and RMSD explodes while

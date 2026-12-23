@@ -47,8 +47,8 @@ Stacking layers preserves both properties, so the whole network is E(3)-equivari
 ## Run the check
 
 ```bash
-pip install torch
-PYTHONPATH=src python examples/equivariance/equivariance_check.py
+pip install -e .   # once, from the repository root
+python examples/equivariance/equivariance_check.py
 ```
 
 Verifies E(3)-equivariance to float64 precision (~1e-16).

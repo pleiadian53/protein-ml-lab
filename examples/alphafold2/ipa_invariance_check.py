@@ -3,7 +3,7 @@ ipa_invariance_check.py — numerically verify that Invariant Point Attention is
 invariant to a global rigid motion of the protein.
 
 Run it:
-    PYTHONPATH=src python examples/alphafold2/ipa_invariance_check.py
+    python examples/alphafold2/ipa_invariance_check.py
 
 This is the Phase-2 analogue of the Phase-3 `equivariance_check.py`. There the
 centerpiece was a two-line proof that an EGNN layer is E(3)-EQUIVARIANT. Here
