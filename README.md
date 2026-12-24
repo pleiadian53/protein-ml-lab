@@ -93,6 +93,9 @@ load-bearing equivariance / invariance properties to float64 precision.
 # Phase 3 — EGNN E(3)-equivariance check
 python examples/equivariance/equivariance_check.py
 
+# Phase 3 — EGNN in use: train it to repair a noisy synthetic helix, next to two MLP baselines
+python examples/equivariance/egnn_coordinate_denoising.py
+
 # Phase 2 — IPA single-rep invariance under global SE(3)
 python examples/alphafold2/ipa_invariance_check.py
 
